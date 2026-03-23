@@ -1,0 +1,30 @@
+name: Test Binaries
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Run Linux binary
+        run: |
+          chmod +x dixon-main-linux-x86_64
+          ./dixon-main-linux-x86_64
+          ./dixon-main-linux-x86_64 "x+y+z, x*y+y*z+z*x, x*y*z+1" "x,y" 257
+
+  test-macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Run macOS binary
+        run: |
+          chmod +x dixon-main-macos15.7-arm64
+          ./dixon-main-macos15.7-arm64
+          ./dixon-main-macos15.7-arm64 "x+y+z, x*y+y*z+z*x, x*y*z+1" "x,y" 257
